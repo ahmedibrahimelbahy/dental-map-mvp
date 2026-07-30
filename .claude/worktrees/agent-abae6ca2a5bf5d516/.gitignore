@@ -1,0 +1,36 @@
+node_modules/
+dist/
+.next/
+out/
+.vercel/
+tsconfig.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+.env*.local
+*.pem
+temporary screenshots/
+.DS_Store
+Thumbs.db
+
+# Local dev artifacts
+.playwright-mcp/
+*.png
+*.jpg
+!public/**/*.png
+!public/**/*.jpg
+!public/**/*.jpeg
+!logo/**/*.jpeg
+!logo/**/*.jpg
+!logo/**/*.png
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Airtable / partner submissions — keep local only, contain clinic contact info
+/Clinic Submissions*.csv
+*.csv

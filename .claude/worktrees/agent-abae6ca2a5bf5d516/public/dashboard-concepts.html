@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dental Map · Clinic Dashboard · Design Brief</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        ink: { 50:"#F7F8F9",100:"#EDEEF1",200:"#D9DCE2",300:"#B5BAC4",400:"#8B92A0",500:"#5F6776",600:"#454C5C",700:"#2F3645",800:"#1F2533",900:"#0F1320" },
+        teal:{ 50:"#ECFEFA",100:"#CCFBF1",200:"#A8F1E2",400:"#2DD4BF",500:"#14B8A6",600:"#0D9488",700:"#0F766E",800:"#115E59",900:"#134E4A" },
+        amber:{50:"#FFFBEB",100:"#FEF3C7",600:"#D97706",700:"#B45309"},
+        rose: {50:"#FFF1F2",100:"#FFE4E6",600:"#E11D48",700:"#BE123C"},
+        emerald:{50:"#ECFDF5",100:"#D1FAE5",600:"#059669",700:"#047857"}
+      },
+      fontFamily:{ display:['"Fraunces"','serif'], sans:['"Manrope"','system-ui','sans-serif'] },
+      boxShadow:{ card:"0 1px 2px rgba(15,19,32,0.04),0 4px 14px -4px rgba(15,19,32,0.06)", tile:"0 1px 1px rgba(15,19,32,0.04),0 8px 28px -10px rgba(15,19,32,0.10)", glow:"0 8px 32px -8px rgba(13,148,136,0.35)" }
+    }}
+  };
+</script>
+<style>
+  html,body{ background:#F7F8F9; }
+  body{ font-family:"Manrope",system-ui,sans-serif; color:#0F1320; }
+  .display{ font-family:"Fraunces",serif; letter-spacing:-0.02em; }
+  .small-caps{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; color:#8B92A0; }
+  .num-mark{ font-family:"Fraunces",serif; font-weight:900; font-size:64px; line-height:0.85; letter-spacing:-0.04em;
+             background:linear-gradient(135deg,#0F766E 0%,#14B8A6 60%,#2DD4BF 100%);
+             -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .pill{ display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:9999px; font-size:11px; font-weight:700; letter-spacing:0.04em; }
+  .blk-booked{ background:linear-gradient(180deg,#0D9488 0%,#115E59 100%); }
+  .blk-pending{ background:repeating-linear-gradient(45deg,#F59E0B,#F59E0B 4px,#FBBF24 4px,#FBBF24 8px); }
+  .blk-empty{ background:#EDEEF1; }
+  .tile{ background:#fff; border:1px solid #EDEEF1; border-radius:14px; box-shadow:0 1px 1px rgba(15,19,32,0.04),0 8px 28px -10px rgba(15,19,32,0.10); }
+  .kpi-num{ font-family:"Fraunces",serif; font-weight:700; font-size:30px; letter-spacing:-0.03em; line-height:1; }
+  .kpi-label{ font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#8B92A0; font-weight:700; }
+  .delta-up{ color:#047857; } .delta-down{ color:#BE123C; }
+  .ref-link{ display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:8px; background:#fff; border:1px solid #D9DCE2;
+             font-size:12.5px; font-weight:600; color:#2F3645; transition:all 0.15s ease; text-decoration:none; }
+  .ref-link:hover{ border-color:#0D9488; color:#0F766E; background:#ECFEFA; transform:translateY(-1px); }
+  .ref-link .why{ color:#8B92A0; font-weight:500; font-size:11.5px; }
+  .spark{ stroke:#0D9488; stroke-width:2; fill:none; stroke-linecap:round; }
+  .swatch{ display:inline-block; width:18px; height:18px; border-radius:5px; border:1px solid rgba(15,19,32,0.08); vertical-align:-4px; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    html,body{ background:#fff; }
+    .no-print{ display:none !important; }
+    .approach-section, .brief-section{ page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="max-w-[940px] mx-auto px-6 md:px-10 py-10">
+
+  <!-- ───── header ───── -->
+  <header class="mb-10 pb-6 border-b border-ink-100">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-600 to-teal-400 grid place-items-center shadow-glow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.5 2 6 4.5 6 8c0 1.5.4 2.7.9 3.7-.6 1-1 2.2-1 3.6 0 3.5 1.3 6.7 3.4 6.7 1.2 0 1.7-.7 2.7-.7s1.5.7 2.7.7c2.1 0 3.4-3.2 3.4-6.7 0-1.4-.4-2.6-1-3.6.5-1 .9-2.2.9-3.7 0-3.5-2.5-6-6-6z"/></svg>
+      </span>
+      <span class="text-[14px] font-bold tracking-tight">Dental Map</span>
+      <span class="text-[12px] text-ink-400">·</span>
+      <span class="text-[12px] text-ink-500">Clinic Dashboard · Design Brief</span>
+      <span class="ms-auto text-[11px] text-ink-400">v1 · Apr 28, 2026</span>
+    </div>
+    <h1 class="display text-[40px] md:text-[52px] font-bold leading-[1] mb-3">
+      Designing the clinic's daily home.
+    </h1>
+    <p class="text-[14.5px] text-ink-500 max-w-[68ch] leading-relaxed">
+      Brief for the designer working on the clinic-side dashboard. Three layout directions to
+      choose from, real-world references for each, and the pick we'd build first if no one
+      objects. The end goal is the page a clinic owner opens every morning to run their practice.
+    </p>
+  </header>
+
+  <!-- ───── project context ───── -->
+  <section class="brief-section mb-12">
+    <div class="small-caps mb-3">The project, in 5 lines</div>
+    <div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card">
+      <ul class="space-y-2 text-[14px] text-ink-700 leading-relaxed">
+        <li><span class="font-bold text-ink-900">Product</span> — Dental Map: Egypt's patient-facing dental booking marketplace, with live calendar sync into the clinic.</li>
+        <li><span class="font-bold text-ink-900">User</span> — clinic owner (1–3 dentist clinics) checks the dashboard daily; receptionist uses it to confirm tomorrow's appointments and mark no-shows.</li>
+        <li><span class="font-bold text-ink-900">Data shown</span> — bookings (today, week, month), revenue (sum of fees), filled-hours %, no-shows, dentist comparison, calendar sync status.</li>
+        <li><span class="font-bold text-ink-900">Stack</span> — Next.js + Tailwind. Designer can use Figma; engineer will rebuild in Tailwind classes.</li>
+        <li><span class="font-bold text-ink-900">Locales</span> — Arabic (default, RTL) and English. Layout must mirror cleanly.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───── brand & system ───── -->
+  <section class="brief-section mb-14">
+    <div class="small-caps mb-3">Brand & system constraints</div>
+    <div class="grid md:grid-cols-3 gap-3">
+      <div class="tile p-5">
+        <div class="kpi-label mb-3">Palette</div>
+        <div class="space-y-1.5 text-[13px]">
+          <div><span class="swatch" style="background:#0F766E"></span> teal-700 · primary</div>
+          <div><span class="swatch" style="background:#14B8A6"></span> teal-500 · accents</div>
+          <div><span class="swatch" style="background:#0F1320"></span> ink-900 · text</div>
+          <div><span class="swatch" style="background:#5F6776"></span> ink-500 · secondary</div>
+          <div><span class="swatch" style="background:#F7F8F9; border:1px solid #EDEEF1"></span> ink-50 · canvas</div>
+        </div>
+        <div class="text-[11.5px] text-ink-400 mt-3 leading-snug">Avoid default Tailwind blue/indigo. Teal is non-negotiable as primary.</div>
+      </div>
+      <div class="tile p-5">
+        <div class="kpi-label mb-3">Type</div>
+        <div class="space-y-2 text-[13px]">
+          <div><span class="display text-[20px] font-bold">Fraunces</span> <span class="text-ink-500">— display, KPI numbers, headlines</span></div>
+          <div><span class="font-sans text-[14px] font-semibold">Manrope</span> <span class="text-ink-500">— UI, body</span></div>
+          <div class="text-[12px] text-ink-500">Arabic uses <span class="font-bold">Cairo</span> for both roles (already wired in app).</div>
+        </div>
+        <div class="text-[11.5px] text-ink-400 mt-3 leading-snug">Tight tracking on display (-0.02em). Generous line-height on body (1.65).</div>
+      </div>
+      <div class="tile p-5">
+        <div class="kpi-label mb-3">Surfaces & motion</div>
+        <ul class="space-y-1 text-[12.5px] text-ink-700 leading-snug">
+          <li>· Layered shadows (not flat <code class="text-[11px] bg-ink-100 px-1 rounded">shadow-md</code>)</li>
+          <li>· Border-radius scale: 8px / 14px / 20px</li>
+          <li>· Animate only transform + opacity, never <code class="text-[11px] bg-ink-100 px-1 rounded">transition-all</code></li>
+          <li>· Light theme only for MVP (no dark mode)</li>
+          <li>· Mobile responsive — receptionists use phones too</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- APPROACH 1 — COMMAND CENTER                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <section class="approach-section mb-14">
+    <div class="flex items-baseline gap-4 mb-4">
+      <div class="num-mark">01</div>
+      <div>
+        <h2 class="display text-[28px] font-bold leading-tight">Command Center</h2>
+        <p class="text-[13.5px] text-ink-500">Today's hour-by-hour timeline is the hero. Built for the receptionist's morning routine.</p>
+      </div>
+      <span class="ms-auto pill bg-ink-100 text-ink-700">workflow-first</span>
+    </div>
+
+    <!-- mockup -->
+    <div class="rounded-xl bg-ink-50 border border-ink-100 p-3 mb-4">
+      <div class="bg-white rounded-lg p-3 mb-2 shadow-card">
+        <div class="grid grid-cols-[60px_repeat(12,1fr)] gap-1 text-[9px] text-ink-400 font-medium mb-1">
+          <div></div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+        </div>
+        <div class="grid grid-cols-[60px_repeat(12,1fr)] gap-1 mb-1 items-center">
+          <div class="text-[10px] font-bold">Sara</div>
+          <div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-pending"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div>
+        </div>
+        <div class="grid grid-cols-[60px_repeat(12,1fr)] gap-1 mb-1 items-center">
+          <div class="text-[10px] font-bold">Ahmed</div>
+          <div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-pending"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div>
+        </div>
+        <div class="grid grid-cols-[60px_repeat(12,1fr)] gap-1 items-center">
+          <div class="text-[10px] font-bold">Mona</div>
+          <div class="h-5 rounded blk-pending"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-booked"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div><div class="h-5 rounded blk-empty"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">Week</div><div class="kpi-num mt-0.5">24</div></div>
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">Revenue</div><div class="kpi-num mt-0.5">EGP 18.4k</div></div>
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">Filled</div><div class="kpi-num mt-0.5">89%</div></div>
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">No-show</div><div class="kpi-num mt-0.5">1</div></div>
+      </div>
+    </div>
+
+    <!-- what's in this view -->
+    <div class="rounded-xl border border-ink-100 bg-white p-5 mb-4">
+      <div class="small-caps mb-3">What's in this view (top → bottom)</div>
+      <ol class="space-y-1.5 text-[13px] text-ink-700 leading-relaxed list-decimal list-inside">
+        <li><strong>Day timeline</strong> — every dentist as a row, hours as columns. Booked = solid teal. Pending = striped amber. Open = gray. Click any block → patient drawer.</li>
+        <li><strong>4 KPI strip</strong> — Week bookings, revenue, filled %, no-shows. Compact, all the same height.</li>
+        <li><strong>Action queue</strong> — flagged tasks (unconfirmed bookings, no-shows, low-rated dentist). Each item has a one-click action button.</li>
+      </ol>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-3 mb-4 text-[13px]">
+      <ul class="text-emerald-700 space-y-1"><li>+ Receptionist sees their morning at a glance</li><li>+ Every action is one click</li></ul>
+      <ul class="text-rose-700 space-y-1"><li>− Looks ops-tool-y; not screenshot-worthy</li><li>− Trends/growth pushed below the fold</li></ul>
+    </div>
+
+    <div class="flex flex-wrap gap-2 items-center">
+      <span class="small-caps me-1">Look at</span>
+      <a href="https://cal.com/" target="_blank" class="ref-link">Cal.com <span class="why">— booking timeline</span> ↗</a>
+      <a href="https://www.doctolib.fr/" target="_blank" class="ref-link">Doctolib <span class="why">— doctor schedule</span> ↗</a>
+      <a href="https://linear.app/method/inbox" target="_blank" class="ref-link">Linear Inbox <span class="why">— action queue feel</span> ↗</a>
+      <a href="https://www.acuityscheduling.com/" target="_blank" class="ref-link">Acuity <span class="why">— small-clinic style</span> ↗</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- APPROACH 2 — ANALYTICS                                              -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <section class="approach-section mb-14">
+    <div class="flex items-baseline gap-4 mb-4">
+      <div class="num-mark">02</div>
+      <div>
+        <h2 class="display text-[28px] font-bold leading-tight">Analytics-First</h2>
+        <p class="text-[13.5px] text-ink-500">Numbers are the hero. For owners who think about the practice as a business.</p>
+      </div>
+      <span class="ms-auto pill bg-ink-100 text-ink-700">data-first</span>
+    </div>
+
+    <!-- mockup -->
+    <div class="rounded-xl bg-ink-50 border border-ink-100 p-3 mb-4">
+      <div class="bg-white rounded-lg p-3 mb-2 shadow-card flex items-center justify-between">
+        <div>
+          <div class="kpi-label">Bookings · this month</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <div class="display text-[40px] font-bold leading-none">142</div>
+            <span class="text-[11px] delta-up font-bold">▲ 23%</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 200 50" class="w-[180px] h-[44px]">
+          <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#14B8A6" stop-opacity="0.3"/><stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,40 L20,36 L40,38 L60,28 L80,30 L100,22 L120,16 L140,18 L160,10 L180,8 L200,4 L200,50 L0,50 Z" fill="url(#g1)"/>
+          <path class="spark" d="M0,40 L20,36 L40,38 L60,28 L80,30 L100,22 L120,16 L140,18 L160,10 L180,8 L200,4"/>
+        </svg>
+      </div>
+      <div class="grid grid-cols-4 gap-2 mb-2">
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">Revenue</div><div class="kpi-num mt-0.5">EGP 105k</div></div>
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">Filled</div><div class="kpi-num mt-0.5">86%</div></div>
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">No-show</div><div class="kpi-num mt-0.5">4.2%</div></div>
+        <div class="bg-white rounded-lg p-2.5 shadow-card"><div class="kpi-label">Avg fee</div><div class="kpi-num mt-0.5">EGP 740</div></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="col-span-2 bg-white rounded-lg p-3 shadow-card">
+          <div class="kpi-label mb-2">Bookings · 30 days</div>
+          <div class="flex items-end gap-[2px] h-[60px]">
+            <div class="bg-teal-200 rounded-sm flex-1" style="height:30%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:55%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:42%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:68%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:38%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:75%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:52%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:48%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:62%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:78%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:55%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:38%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:65%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:88%"></div><div class="bg-teal-200 rounded-sm flex-1" style="height:72%"></div><div class="bg-teal-400 rounded-sm flex-1" style="height:60%"></div><div class="bg-teal-400 rounded-sm flex-1" style="height:82%"></div><div class="bg-teal-400 rounded-sm flex-1" style="height:48%"></div><div class="bg-teal-400 rounded-sm flex-1" style="height:54%"></div><div class="bg-teal-400 rounded-sm flex-1" style="height:78%"></div><div class="bg-teal-500 rounded-sm flex-1" style="height:64%"></div><div class="bg-teal-500 rounded-sm flex-1" style="height:70%"></div><div class="bg-teal-500 rounded-sm flex-1" style="height:92%"></div><div class="bg-teal-500 rounded-sm flex-1" style="height:75%"></div><div class="bg-teal-600 rounded-sm flex-1" style="height:85%"></div><div class="bg-teal-600 rounded-sm flex-1" style="height:68%"></div><div class="bg-teal-600 rounded-sm flex-1" style="height:55%"></div><div class="bg-teal-700 rounded-sm flex-1" style="height:95%"></div><div class="bg-teal-700 rounded-sm flex-1" style="height:82%"></div><div class="bg-teal-700 rounded-sm flex-1" style="height:72%"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg p-3 shadow-card">
+          <div class="kpi-label mb-2">Specialty mix</div>
+          <div class="flex justify-center">
+            <svg viewBox="0 0 42 42" class="w-[80px] h-[80px]">
+              <circle cx="21" cy="21" r="15.91549" fill="#fff" stroke="#EDEEF1" stroke-width="6"/>
+              <circle cx="21" cy="21" r="15.91549" fill="transparent" stroke="#0F766E" stroke-width="6" stroke-dasharray="40 60" stroke-dashoffset="25"/>
+              <circle cx="21" cy="21" r="15.91549" fill="transparent" stroke="#14B8A6" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="-15"/>
+              <circle cx="21" cy="21" r="15.91549" fill="transparent" stroke="#2DD4BF" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-40"/>
+              <circle cx="21" cy="21" r="15.91549" fill="transparent" stroke="#A8F1E2" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="-60"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- what's in this view -->
+    <div class="rounded-xl border border-ink-100 bg-white p-5 mb-4">
+      <div class="small-caps mb-3">What's in this view (top → bottom)</div>
+      <ol class="space-y-1.5 text-[13px] text-ink-700 leading-relaxed list-decimal list-inside">
+        <li><strong>Hero KPI</strong> — one big number (bookings this month) with a sparkline + delta vs last period.</li>
+        <li><strong>4 KPI cards</strong> — revenue, filled %, no-show rate, avg fee.</li>
+        <li><strong>Bookings chart</strong> — 30-day daily volume bars; recent days slightly darker so the trend reads.</li>
+        <li><strong>Specialty mix</strong> — donut chart of bookings by specialty.</li>
+        <li><strong>Revenue by dentist</strong> — horizontal bars, sortable.</li>
+      </ol>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-3 mb-4 text-[13px]">
+      <ul class="text-emerald-700 space-y-1"><li>+ Owner sees the business at a glance</li><li>+ Screenshot-worthy for selling</li></ul>
+      <ul class="text-rose-700 space-y-1"><li>− Receptionist gets no operational value</li><li>− Charts feel empty in the first 2 weeks</li></ul>
+    </div>
+
+    <div class="flex flex-wrap gap-2 items-center">
+      <span class="small-caps me-1">Look at</span>
+      <a href="https://stripe.com/dashboard" target="_blank" class="ref-link">Stripe Dashboard <span class="why">— KPI hero</span> ↗</a>
+      <a href="https://plausible.io/plausible.io" target="_blank" class="ref-link">Plausible (live demo) <span class="why">— charts</span> ↗</a>
+      <a href="https://vercel.com/analytics" target="_blank" class="ref-link">Vercel Analytics <span class="why">— minimalist</span> ↗</a>
+      <a href="https://posthog.com/product" target="_blank" class="ref-link">PostHog <span class="why">— dense mix</span> ↗</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- APPROACH 3 — BENTO GRID                                             -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <section class="approach-section mb-14">
+    <div class="flex items-baseline gap-4 mb-4">
+      <div class="num-mark">03</div>
+      <div>
+        <h2 class="display text-[28px] font-bold leading-tight">Bento Grid <span class="text-teal-600">★</span></h2>
+        <p class="text-[13.5px] text-ink-500">Tiles. Workflow + analytics share the screen. Easy to grow without a redesign.</p>
+      </div>
+      <span class="ms-auto pill bg-gradient-to-r from-teal-700 to-teal-500 text-white shadow-glow">★ recommended</span>
+    </div>
+
+    <!-- mockup: tiny bento -->
+    <div class="rounded-xl bg-ink-50 border border-ink-100 p-3 mb-4">
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-7 tile p-3">
+          <div class="flex items-center justify-between mb-2">
+            <div class="small-caps">Today</div>
+            <span class="pill bg-teal-100 text-teal-700">3 dentists</span>
+          </div>
+          <div class="grid grid-cols-[40px_repeat(12,1fr)] gap-1 text-[8px] text-ink-400 mb-1"><div></div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div></div>
+          <div class="grid grid-cols-[40px_repeat(12,1fr)] gap-1 mb-1 items-center">
+            <div class="text-[9px] font-bold">Sara</div>
+            <div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-pending"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div>
+          </div>
+          <div class="grid grid-cols-[40px_repeat(12,1fr)] gap-1 mb-1 items-center">
+            <div class="text-[9px] font-bold">Ahmed</div>
+            <div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-pending"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div>
+          </div>
+          <div class="grid grid-cols-[40px_repeat(12,1fr)] gap-1 items-center">
+            <div class="text-[9px] font-bold">Mona</div>
+            <div class="h-4 rounded blk-pending"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-booked"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div><div class="h-4 rounded blk-empty"></div>
+          </div>
+        </div>
+        <div class="col-span-5 grid grid-cols-2 gap-2">
+          <div class="tile p-2.5"><div class="kpi-label">Week</div><div class="kpi-num mt-0.5">24</div><div class="text-[10px] delta-up font-bold mt-0.5">▲ 12%</div></div>
+          <div class="tile p-2.5"><div class="kpi-label">Revenue</div><div class="kpi-num mt-0.5">18.4k</div><div class="text-[10px] delta-up font-bold mt-0.5">▲ 18%</div></div>
+          <div class="tile p-2.5"><div class="kpi-label">Filled</div><div class="kpi-num mt-0.5">89%</div><div class="text-[10px] delta-up font-bold mt-0.5">▲ 4 pts</div></div>
+          <div class="tile p-2.5"><div class="kpi-label">No-show</div><div class="kpi-num mt-0.5">1</div><div class="text-[10px] delta-down font-bold mt-0.5">▼ 50%</div></div>
+        </div>
+        <div class="col-span-12 tile p-3">
+          <div class="small-caps mb-2">Dentist leaderboard</div>
+          <div class="space-y-1">
+            <div class="grid grid-cols-[1fr_50px_70px_50px_2fr] gap-2 items-center text-[11.5px]">
+              <div class="flex items-center gap-1.5"><div class="w-5 h-5 rounded-full bg-teal-500 text-white grid place-items-center text-[8px] font-bold">SH</div><span class="font-bold">Dr. Sara</span></div>
+              <div>9</div><div>EGP 6,750</div><div>92%</div>
+              <div class="h-1.5 rounded-full bg-ink-100"><div class="h-1.5 rounded-full bg-teal-600" style="width:92%"></div></div>
+            </div>
+            <div class="grid grid-cols-[1fr_50px_70px_50px_2fr] gap-2 items-center text-[11.5px]">
+              <div class="flex items-center gap-1.5"><div class="w-5 h-5 rounded-full bg-teal-400 text-white grid place-items-center text-[8px] font-bold">AF</div><span class="font-bold">Dr. Ahmed</span></div>
+              <div>8</div><div>EGP 6,000</div><div>88%</div>
+              <div class="h-1.5 rounded-full bg-ink-100"><div class="h-1.5 rounded-full bg-teal-500" style="width:88%"></div></div>
+            </div>
+            <div class="grid grid-cols-[1fr_50px_70px_50px_2fr] gap-2 items-center text-[11.5px]">
+              <div class="flex items-center gap-1.5"><div class="w-5 h-5 rounded-full bg-teal-200 text-teal-800 grid place-items-center text-[8px] font-bold">MS</div><span class="font-bold">Dr. Mona</span></div>
+              <div>7</div><div>EGP 5,650</div><div>86%</div>
+              <div class="h-1.5 rounded-full bg-ink-100"><div class="h-1.5 rounded-full bg-teal-400" style="width:86%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-7 tile p-3">
+          <div class="small-caps mb-2">Action queue</div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between p-2 rounded-md bg-amber-50 border border-amber-100">
+              <span class="text-[11.5px]">3 unconfirmed for tomorrow</span>
+              <span class="text-[10px] font-bold text-amber-700">WhatsApp →</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-md bg-rose-50 border border-rose-100">
+              <span class="text-[11.5px]">No-show: Ahmed Foly · 11:00</span>
+              <span class="text-[10px] font-bold text-rose-700">Mark →</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-5 tile p-3">
+          <div class="small-caps mb-2">Calendar health</div>
+          <div class="space-y-1.5 text-[11.5px]">
+            <div class="flex justify-between"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>Sara</span><span class="text-ink-500">2m</span></div>
+            <div class="flex justify-between"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div>Ahmed</span><span class="text-ink-500">manual</span></div>
+            <div class="flex justify-between"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>Mona</span><span class="text-ink-500">5m</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- what's in this view -->
+    <div class="rounded-xl border border-ink-100 bg-white p-5 mb-4">
+      <div class="small-caps mb-3">Tile inventory (week 1)</div>
+      <div class="grid md:grid-cols-2 gap-x-6 gap-y-1.5 text-[13px] text-ink-700 leading-relaxed">
+        <div>· <strong>Today's schedule</strong> (large, ~7 cols)</div>
+        <div>· <strong>4 KPI tiles</strong> with sparklines (small, 2x2 grid)</div>
+        <div>· <strong>Dentist leaderboard</strong> (full-width row)</div>
+        <div>· <strong>Action queue</strong> (medium)</div>
+        <div>· <strong>Calendar health</strong> (small)</div>
+        <div>· Future tiles: Reviews · Insurance mix · Profile completeness · Patient retention</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-3 mb-4 text-[13px]">
+      <ul class="text-emerald-700 space-y-1"><li>+ Workflow + analytics on one screen</li><li>+ Modular — every new feature is one tile, not a redesign</li></ul>
+      <ul class="text-rose-700 space-y-1"><li>− Slightly more design polish needed up front</li><li>− Some tiles look thin in cold-start</li></ul>
+    </div>
+
+    <div class="flex flex-wrap gap-2 items-center">
+      <span class="small-caps me-1">Look at</span>
+      <a href="https://linear.app" target="_blank" class="ref-link">Linear <span class="why">— bento hero</span> ↗</a>
+      <a href="https://www.apple.com/iphone-16-pro/" target="_blank" class="ref-link">Apple iPhone 16 Pro <span class="why">— tile rhythm</span> ↗</a>
+      <a href="https://bun.sh" target="_blank" class="ref-link">Bun.sh <span class="why">— playful tiles</span> ↗</a>
+      <a href="https://www.raycast.com" target="_blank" class="ref-link">Raycast <span class="why">— polished bento</span> ↗</a>
+      <a href="https://vercel.com" target="_blank" class="ref-link">Vercel <span class="why">— grid hierarchy</span> ↗</a>
+    </div>
+  </section>
+
+  <!-- ───── verdict ───── -->
+  <section class="rounded-2xl bg-gradient-to-br from-teal-700 to-teal-500 text-white p-6 md:p-8 shadow-glow mb-10">
+    <div class="small-caps text-teal-100 mb-2">Recommendation</div>
+    <h2 class="display text-[30px] md:text-[36px] font-bold leading-tight mb-3">Bento Grid (03).</h2>
+    <p class="text-[14px] md:text-[15px] leading-[1.65] text-teal-50 max-w-[68ch]">
+      It's the only one that survives our cold start: when a clinic has 5 bookings in their first
+      week, a 30-day chart looks broken (kills 02), but a tile-based layout still feels alive. It
+      gives the receptionist <em>and</em> the owner a reason to open it daily, where 01 is too ops-y
+      for owners and 02 is too report-y for staff. And the modular tiles mean every future feature
+      (reviews, insurance mix, retention) is one new tile — not a redesign.
+    </p>
+  </section>
+
+  <!-- ───── designer handoff notes ───── -->
+  <section class="brief-section mb-12">
+    <div class="small-caps mb-3">Designer hand-off — must-haves</div>
+    <div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card">
+      <ul class="space-y-2 text-[13.5px] text-ink-700 leading-relaxed">
+        <li><strong class="text-ink-900">RTL parity</strong> — every layout mirrors cleanly for Arabic. Icons that imply direction (arrows, chevrons) flip; brand mark and KPI numbers don't.</li>
+        <li><strong class="text-ink-900">Mobile</strong> — tiles stack into a single column. Today's schedule scrolls horizontally on mobile.</li>
+        <li><strong class="text-ink-900">Empty states</strong> — every tile gets a designed empty state (e.g. "No bookings yet. Share your booking link →"). Don't leave them blank.</li>
+        <li><strong class="text-ink-900">Skeletons</strong> — every tile loads independently; design a soft shimmer state per tile shape.</li>
+        <li><strong class="text-ink-900">Receptionist mode (later)</strong> — same layout, but action queue is moved to top and KPI tiles are hidden. Plan for a role toggle.</li>
+        <li><strong class="text-ink-900">Print/export</strong> — owner should be able to print a clean weekly summary. Assume a separate /report URL, not in-page.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="pt-6 border-t border-ink-100 flex items-center justify-between text-[11px] text-ink-400">
+    <div>Dental Map · Brief v1 · Apr 2026 · <span class="text-ink-500">dental-map-mvp.vercel.app</span></div>
+    <button onclick="window.print()" class="no-print pill bg-ink-100 text-ink-700 hover:bg-ink-200">Save as PDF</button>
+  </footer>
+
+</div>
+
+</body>
+</html>
